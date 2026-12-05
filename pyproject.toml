@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,8 +9,8 @@ description = "Oriented nanocrystal superlattices: interactive 3D viewer, kinema
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [{ name = "Loc Ngo" }]
-# TODO before publishing to the real PyPI: choose a license, add a LICENSE
-# file, and declare it here (e.g. license = { text = "MIT" }).
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["numpy>=1.23"]
 keywords = ["nanocrystal", "superlattice", "SAXS", "WAXS", "GISAXS", "X-ray scattering", "crystallography"]
 classifiers = [

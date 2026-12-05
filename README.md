@@ -13,7 +13,7 @@ python -m pip install -e .
 nanosuperlattice examples/silicon_fcc.json -o silicon.html
 ```
 
-`python -m nanosuperlattice` runs the same command from a checkout without installing anything except NumPy. The test release on TestPyPI installs with:
+`python -m nanosuperlattice` runs the same command from a checkout without installing anything except NumPy. Once released on PyPI, `pip install nanosuperlattice` installs it anywhere. The test release on TestPyPI installs with:
 
 ```sh
 python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ nanosuperlattice
@@ -168,3 +168,7 @@ The three scattering tests check the sphere form factor and FCC centering, diamo
 ## Scientific references
 
 The silicon example uses the orientation relationship and FCC period of Yu et al., *Nano Letters* 16, 7814–7821 (2016). The ZnO atomic coordinates use the 295 K structural data of Kisi and Elcombe. The ZnO superlattice is a constructed example. [Silicon study](https://doi.org/10.1021/acs.nanolett.6b04006) · [ZnO structure](https://doi.org/10.1107/S0108270189004269)
+
+## License
+
+NanoSuperlattice is released under the [MIT License](https://github.com/nxuanloc2026/NanoSuperlattice/blob/main/LICENSE).

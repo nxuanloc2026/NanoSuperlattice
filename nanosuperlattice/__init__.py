@@ -14,7 +14,7 @@ NumPy is the only required dependency. BornAgain and Dans_Diffraction are
 optional and are imported only by the integration commands that need them.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .crystal_geometry import lattice_matrix
 from .scattering import simulate_scattering

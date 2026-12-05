@@ -1,11 +1,35 @@
 # Releasing NanoSuperlattice
 
-The package builds from `pyproject.toml` with setuptools. The distribution name is `nanosuperlattice`, and it installs two commands, `nanosuperlattice` (viewer) and `nanosuperlattice-integrations`.
+The package builds from `pyproject.toml` with setuptools 77 or later and is released under the MIT license (`LICENSE`). The distribution name is `nanosuperlattice`, and it installs two commands, `nanosuperlattice` (viewer) and `nanosuperlattice-integrations`.
 
-## Before every release
+Two GitHub Actions workflows build the sdist and wheel, run the test suite against the built wheel, and upload with trusted publishing, so no API token is stored anywhere.
 
-1. Bump `__version__` in `nanosuperlattice/__init__.py`. PyPI and TestPyPI never accept the same version twice.
+| Workflow | Index | Starts when |
+|---|---|---|
+| `publish-testpypi.yml` | https://test.pypi.org/project/nanosuperlattice/ | you start it by hand |
+| `publish-pypi.yml` | https://pypi.org/project/nanosuperlattice/ | you publish a GitHub Release, or start it by hand |
+
+## One-time setup for the real PyPI
+
+TestPyPI is already set up. For PyPI:
+
+1. Create an account at https://pypi.org if you don't have one. It is separate from your TestPyPI account. Verify your email and turn on two-factor authentication.
+2. Open https://pypi.org/manage/account/publishing/ and add a pending GitHub publisher with these values: project `nanosuperlattice`, owner `nxuanloc2026`, repository `NanoSuperlattice`, workflow `publish-pypi.yml`, environment `pypi`.
+3. In the GitHub repository, open Settings → Environments, create an environment named `pypi`, and save it. It is a good idea to add yourself under Required reviewers. Every PyPI upload then waits for you to click Approve.
+
+## Every release
+
+1. Bump `__version__` in `nanosuperlattice/__init__.py`. A version can be uploaded only once, and a PyPI upload can never be replaced.
 2. Run the tests: `python -m unittest discover -v tests`.
+3. Commit and push to `main`.
+4. Optional rehearsal: Actions → Publish to TestPyPI → Run workflow. Then install it from TestPyPI and try it:
+
+   ```sh
+   python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ nanosuperlattice
+   ```
+
+5. Open Releases → Draft a new release on GitHub. Create the tag `v<version>` on `main` (for example `v0.1.1`), add release notes, and click Publish release. The PyPI workflow starts on its own. It stops before uploading if the tag does not match `__version__`.
+6. Check https://pypi.org/project/nanosuperlattice/ and run `pip install nanosuperlattice`.
 
 ## Build and check locally
 
@@ -15,33 +39,4 @@ python -m build
 python -m twine check --strict dist/*
 ```
 
-`dist/` then holds `nanosuperlattice-<version>.tar.gz` (source, including tests and examples) and `nanosuperlattice-<version>-py3-none-any.whl`.
-
-## Publish to TestPyPI
-
-**From GitHub (recommended, no token).** This uses the workflow `.github/workflows/publish-testpypi.yml`, which builds, tests the wheel and uploads it. You set it up once:
-
-1. Sign in at https://test.pypi.org, open Your account → Publishing, and add a pending publisher with these values. Project `nanosuperlattice`, owner `nxuanloc2026`, repository `NanoSuperlattice`, workflow `publish-testpypi.yml`, environment `testpypi`.
-2. In the GitHub repository, open Settings → Environments and create an environment named `testpypi`.
-
-After that, each release starts from Actions → Publish to TestPyPI → Run workflow.
-
-**From your computer.** Create an API token at https://test.pypi.org/manage/account/token/ and run:
-
-```sh
-python -m twine upload --repository testpypi dist/*
-```
-
-Use `__token__` as the user name and the token as the password.
-
-**Check the upload** in a fresh environment:
-
-```sh
-python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ nanosuperlattice
-nanosuperlattice-integrations --help
-```
-
-## Before the real PyPI
-
-- Choose a license, add a `LICENSE` file and declare it in `pyproject.toml`. Without one, others have no legal right to reuse the code.
-- Copy the workflow to `publish-pypi.yml` with the `repository-url` line removed and an environment named `pypi`, and register it as a trusted publisher on https://pypi.org.
+`dist/` then holds `nanosuperlattice-<version>.tar.gz` (source, including the license, tests and examples) and `nanosuperlattice-<version>-py3-none-any.whl`. To upload from your computer instead of GitHub, use `python -m twine upload --repository testpypi dist/*` or `python -m twine upload dist/*` with an API token from that index's account settings. Use `__token__` as the user name.
